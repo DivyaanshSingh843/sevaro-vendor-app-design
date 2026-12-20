@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevaro Partner — Job Execution</title>
+<link rel="stylesheet" href="vendor-ui.css">
+</head>
+<body>
+  <a class="hub-pill" href="index.html">← Partner Flows</a>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span class="time">09:41</span><div class="notch"></div>
+        <div class="status-icons"><span>5G</span><span>100%</span></div>
+      </div>
+
+      <div id="toast" class="app-toast"><span>✓</span><span id="toastTxt">Done</span></div>
+
+      <!-- STEP 1: PRE-ARRIVAL CALL -->
+      <div id="j_call" class="view on" style="top:50px;">
+        <div class="app-top solid">
+          <a class="back-btn" href="dashboard.html">←</a>
+          <div class="app-top-title">
+            <h2>Order #SVR-8819</h2>
+            <p>Today 2–5 PM • Ceiling Fan Repair</p>
+          </div>
+          <span class="pill pill-orange">Step 1 / 5</span>
+        </div>
+
+        <div class="scroll no-nav pad">
+          <div class="card soft-blue">
+            <span class="lbl" style="color:var(--navy);">Customer Address</span>
+            <strong style="font-size:14.5px; display:block;">Divyansh Singh — Flat 402, Tower B</strong>
+            <p style="font-size:12px; color:var(--ink-soft); margin-top:3px;">Prateek Fedora, Sector 62, Noida • Gate: B2</p>
+          </div>
+
+          <div class="card">
+            <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Reported Issue &amp; Locked Estimate</strong>
+            <p style="font-size:12.5px; color:var(--muted);">🌀 Fan spinning slowly (Tibcon 2.5 µF ₹75 + Fitting ₹60 = <b>₹135</b>)</p>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <button class="btn btn-navy btn-sm" style="flex:1;" onclick="openSheet('maskCallSheet')">📞 Call Customer (Masked)</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="showToast('Google Maps navigation opened to Prateek Fedora.')">🗺️ Navigate</button>
+            </div>
+          </div>
+
+          <button class="btn btn-teal" onclick="goJob('j_checkin')">Arrived at Society Gate →</button>
+          <button onclick="openSheet('edgeSheet')" style="width:100%; border:none; background:none; color:var(--muted); font-size:12px; font-weight:700; margin-top:12px; cursor:pointer;">
+            Customer unreachable / other situations ›
+          </button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- STEP 2: 50M GEOFENCE & ANTI-PROXY SELFIE -->
+      <div id="j_checkin" class="view" style="top:50px;">
+        <div class="app-top">
+          <button class="back-btn" onclick="goJob('j_call')">←</button>
+          <div class="app-top-title"><h2>Doorstep Check-In</h2></div>
+          <span class="pill pill-orange">Step 2 / 5</span>
+        </div>
+
+        <div class="scroll no-nav pad">
+          <div class="card soft-green">
+            <div class="row-between"><strong style="font-size:13.5px; color:#15803D;">📍 50m Geofence Check</strong><span class="pill pill-green">28m • Verified ✓</span></div>
+            <p style="font-size:11.5px; color:var(--ink-soft); margin-top:4px;">Inside Prateek Fedora Tower B. Low signal in basement?</p>
+            <button onclick="showToast('Basement GPS override request sent to Ops (Photo tag attached).')" class="btn btn-outline btn-sm" style="margin-top:8px;">Request Basement GPS Override</button>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div style="width:92px; height:92px; border-radius:50%; background:#EFF6FF; border:3px dashed var(--teal); margin:4px auto 10px; display:flex; align-items:center; justify-content:center; font-size:40px;">🤳</div>
+            <strong style="font-size:14.5px; display:block;">2-Second Anti-Proxy Selfie Check</strong>
+            <p id="selfieStatus" style="font-size:12px; color:var(--muted); margin-top:4px;">Scan face to match Aadhaar profile before Start Code unlocks.</p>
+            <button id="selfieBtn" class="btn btn-teal" style="margin-top:12px;" onclick="verifyDoorSelfie()">Verify My Face (2s) →</button>
+          </div>
+
+          <button id="unlockStartBtn" disabled class="btn btn-navy" style="opacity:0.45;" onclick="goJob('j_start')">Proceed to Enter Start Code →</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- STEP 3: START CODE & BASELINE PHOTO -->
+      <div id="j_start" class="view" style="top:50px;">
+        <div class="app-top">
+          <button class="back-btn" onclick="goJob('j_checkin')">←</button>
+          <div class="app-top-title"><h2>Enter Customer Start Code</h2></div>
+          <span class="pill pill-orange">Step 3 / 5</span>
+        </div>
+
+        <div class="scroll no-nav pad">
+          <div class="card">
+            <label class="lbl">Ask Customer for 4-Digit Start Code</label>
+            <div class="pin-grid">
+              <input class="pin-cell" value="8" maxlength="1"><input class="pin-cell" value="4" maxlength="1">
+              <input class="pin-cell" value="9" maxlength="1"><input class="pin-cell" value="2" maxlength="1">
+            </div>
+            <p style="font-size:11.5px; color:var(--muted); text-align:center;">Locks cancellation &amp; records official start timestamp.</p>
+          </div>
+
+          <div class="card soft-blue">
+            <div class="row-between">
+              <div>
+                <strong style="font-size:13px; color:var(--navy);">Pre-Service Baseline Photo</strong>
+                <p style="font-size:11px; color:var(--ink-soft); margin-top:2px;">Protects against pre-existing crack disputes</p>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="showToast('Baseline photo saved!')">📸 Capture</button>
+            </div>
+          </div>
+
+          <button class="btn btn-navy" onclick="goJob('j_parts')">Verify Start Code &amp; Begin Work →</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- STEP 4: LOCKED RATE CARD, OEM BARCODE & PHOTO EVIDENCE -->
+      <div id="j_parts" class="view" style="top:50px;">
+        <div class="app-top">
+          <button class="back-btn" onclick="goJob('j_start')">←</button>
+          <div class="app-top-title"><h2>Job Sheet &amp; Evidence Gate</h2></div>
+          <span class="pill pill-orange">Step 4 / 5</span>
+        </div>
+
+        <div class="scroll no-nav pad">
+          <div class="card soft-amber">
+            <strong style="font-size:12.5px; color:#B45309;">Fixed Rate Card Only (Manual Pricing Disabled)</strong>
+            <div class="row-between" style="margin-top:8px;">
+              <span style="font-size:12.5px; font-weight:700;">Tibcon 2.5 µF + Fitting</span>
+              <strong style="font-size:14px; color:var(--navy);">₹135</strong>
+            </div>
+            <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="showToast('Estimate pushed live to customer app!')">Push Rate Card Update to Customer</button>
+          </div>
+
+          <!-- Mandatory 3 Gates before Finish unlocks -->
+          <div class="card">
+            <span class="lbl">Mandatory Anti-Counterfeit Gates</span>
+            <div class="row-between" style="margin-bottom:10px;">
+              <span style="font-size:12.5px; font-weight:700;">1. OEM Barcode Scan (#TB-9481)</span>
+              <button id="gScan" class="btn btn-soft btn-sm" onclick="markGate('gScan','Scanned ✓')">Scan QR</button>
+            </div>
+            <div class="row-between" style="margin-bottom:10px;">
+              <span style="font-size:12.5px; font-weight:700;">2. Photo 1: Old Defective Part</span>
+              <button id="gOld" class="btn btn-soft btn-sm" onclick="markGate('gOld','Saved ✓')">📸 Upload</button>
+            </div>
+            <div class="row-between">
+              <span style="font-size:12.5px; font-weight:700;">3. Photo 2: New Installed Part</span>
+              <button id="gNew" class="btn btn-soft btn-sm" onclick="markGate('gNew','Saved ✓')">📸 Upload</button>
+            </div>
+          </div>
+
+          <button id="finishGateBtn" disabled class="btn btn-green" style="opacity:0.45;" onclick="goJob('j_finish')">Complete Job &amp; Collect Payment →</button>
+          <button onclick="openSheet('edgeSheet')" style="width:100%; border:none; background:none; color:var(--muted); font-size:12px; font-weight:700; margin-top:12px; cursor:pointer;">
+            Special workflows (Customer declined / Workshop pickup / 24h part) ›
+          </button>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- STEP 5: FINISH CODE & COLLECTION -->
+      <div id="j_finish" class="view" style="top:50px;">
+        <div class="app-top">
+          <button class="back-btn" onclick="goJob('j_parts')">←</button>
+          <div class="app-top-title"><h2>Finish Code &amp; Settlement</h2></div>
+          <span class="pill pill-green">Step 5 / 5</span>
+        </div>
+
+        <div class="scroll no-nav pad">
+          <div class="card">
+            <label class="lbl">Enter Customer 4-Digit Finish Code</label>
+            <div class="pin-grid">
+              <input class="pin-cell" value="5" maxlength="1"><input class="pin-cell" value="1" maxlength="1">
+              <input class="pin-cell" value="0" maxlength="1"><input class="pin-cell" value="9" maxlength="1">
+            </div>
+          </div>
+
+          <div class="card soft-green">
+            <div class="row-between" style="font-size:13px; margin-bottom:6px;">
+              <span>Customer Bill</span><strong>₹135</strong>
+            </div>
+            <div class="row-between" style="font-size:13px; margin-bottom:6px;">
+              <span>Gold Tier Fee (15%)</span><strong>-₹20</strong>
+            </div>
+            <div class="row-between" style="border-top:1px dashed #86EFAC; padding-top:8px;">
+              <strong>Your Net Wallet Credit</strong><strong style="font-size:17px; color:#15803D;">+₹115</strong>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-navy" style="flex:1;" onclick="showToast('Collected ₹135 via UPI QR! +₹115 credited.'); setTimeout(()=>location.href='dashboard.html',900)">Paid via UPI ✓</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="showToast('Collected ₹135 Cash! -₹20 fee debited from wallet.'); setTimeout(()=>location.href='dashboard.html',900)">Paid Cash ✓</button>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+
+      <!-- Masked Call Sheet -->
+      <div id="maskCallSheet" class="sheet-layer">
+        <div class="sheet-bd" onclick="closeSheet('maskCallSheet')"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head"><h3>Exotel Masked Voice Bridge</h3><button class="back-btn" style="width:30px;height:30px;font-size:13px;" onclick="closeSheet('maskCallSheet')">✕</button></div>
+          <div class="sheet-body" style="text-align:center;">
+            <span class="pill pill-green">PRIVACY SHIELD ACTIVE</span>
+            <p style="font-size:12.5px; color:var(--muted); margin:10px 0 14px;">Dialling Divyansh via <b>+91-80-XXXX-1122</b>. Neither party sees real mobile numbers.</p>
+            <button class="btn btn-navy" onclick="closeSheet('maskCallSheet'); showToast('Connected via Masked Bridge — customer confirmed arrival!')">📞 Connect Call Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ground Failure & Special SOP Sheet -->
+      <div id="edgeSheet" class="sheet-layer">
+        <div class="sheet-bd" onclick="closeSheet('edgeSheet')"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head"><h3>Ground Operational Workflows</h3><button class="back-btn" style="width:30px;height:30px;font-size:13px;" onclick="closeSheet('edgeSheet')">✕</button></div>
+          <div class="sheet-body" style="display:flex; flex-direction:column; gap:9px;">
+            <button class="btn btn-outline" onclick="closeSheet('edgeSheet'); showToast('Logged Repair Declined: ₹99 visit fee (₹70 credited to your wallet).')">❌ Customer Declines Repair (₹70 Credit)</button>
+            <button class="btn btn-outline" onclick="closeSheet('edgeSheet'); showToast('Pickup Handover Code 7319 verified — 24h Workshop SLA started.')">🏪 Workshop Pickup Slip (Code: 7319)</button>
+            <button class="btn btn-outline" onclick="closeSheet('edgeSheet'); showToast('Rare Part logged at Jain Electricals Wholesale — Tomorrow 11 AM slot set.')">📦 24h Rare Part (Wholesaler QR Credit)</button>
+            <button class="btn btn-outline" onclick="closeSheet('edgeSheet'); showToast('5-Min Doorstep No-Show timer started + IVR call sent.')">🚪 Customer No-Show (5-Min Timer)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const gates = { gScan: false, gOld: false, gNew: false };
+  function goJob(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+  }
+  function verifyDoorSelfie() {
+    document.getElementById('selfieStatus').textContent = 'Face Match 0.92 ≥ 0.85 Passed ✓ — Start Code unlocked!';
+    document.getElementById('selfieBtn').textContent = 'Verified ✓';
+    document.getElementById('selfieBtn').className = 'btn btn-green';
+    const b = document.getElementById('unlockStartBtn');
+    b.disabled = false; b.style.opacity = '1';
+  }
+  function markGate(id, label) {
+    gates[id] = true;
+    const btn = document.getElementById(id);
+    btn.textContent = label;
+    btn.className = 'btn btn-green btn-sm';
+    if (gates.gScan && gates.gOld && gates.gNew) {
+      const f = document.getElementById('finishGateBtn');
+      f.disabled = false; f.style.opacity = '1';
+      showToast('All 3 anti-counterfeit gates passed! Finish unlocked.');
+    }
+  }
+  function openSheet(id) { document.getElementById(id).classList.add('open'); }
+  function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTxt').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+</script>
+</body>
+</html>

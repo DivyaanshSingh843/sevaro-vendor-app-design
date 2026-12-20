@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevaro Partner — Profile &amp; ID</title>
+<link rel="stylesheet" href="vendor-ui.css">
+<style>
+  .menu-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid var(--line);
+    cursor: pointer; text-decoration: none; color: var(--ink);
+    font-size: 13px; font-weight: 700;
+  }
+  .menu-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+  <a class="hub-pill" href="index.html">← Partner Flows</a>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span class="time">09:41</span><div class="notch"></div>
+        <div class="status-icons"><span>5G</span><span>100%</span></div>
+      </div>
+
+      <div id="toast" class="app-toast"><span>✓</span><span id="toastTxt">Done</span></div>
+
+      <div class="app-top solid">
+        <a class="back-btn" href="dashboard.html">←</a>
+        <div class="app-top-title"><h1>Partner Profile &amp; ID</h1></div>
+      </div>
+
+      <div class="scroll pad">
+        <!-- Verified Digital Gatepass ID -->
+        <div class="card dark-navy">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#0D9488,#16A34A); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800;">RK</div>
+            <div style="flex:1;">
+              <div class="row-between">
+                <strong style="font-size:16px;">Ramesh Kumar</strong>
+                <span class="pill pill-green">Verified ✓</span>
+              </div>
+              <p style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">ID: SVR-PART-4821 • Aadhaar: XXXX-4821</p>
+              <p style="font-size:11px; color:#5EEAD4; margin-top:2px;">Show this badge at Society Security Gates</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:2px 0;">
+          <div class="menu-row" onclick="showToast('Skills: Fan, Cooler, RO • Zone: Sector 62, 63, 121')"><span>🔧 Skills &amp; Service Areas</span><span>›</span></div>
+          <div class="menu-row" onclick="openSheet('portSheet')"><span>🔄 Switch Workshop → Solo Partner</span><span class="pill pill-navy">Portability</span></div>
+          <div class="menu-row" onclick="openSheet('sopSheet')"><span>📚 SOP Training, FAQs &amp; Terms</span><span>›</span></div>
+          <div class="menu-row" onclick="toggleLang()"><span id="pLang">🌐 भाषा / Language: English</span><span>›</span></div>
+          <div class="menu-row" onclick="showToast('Ops Helpline will call you on your registered number.')"><span>💬 WhatsApp Partner Ops Help</span><span>›</span></div>
+          <div class="menu-row" onclick="showToast('🚨 Emergency SOS Alert sent to Sevaro Safety Desk!')" style="color:var(--danger);"><span>🚨 Partner Emergency SOS</span><span class="pill pill-red">24/7</span></div>
+        </div>
+
+        <a class="btn btn-outline" style="color:var(--danger); border-color:#FCA5A5;" href="onboarding.html">Log Out</a>
+      </div>
+
+      <!-- Portability Modal -->
+      <div id="portSheet" class="sheet-layer">
+        <div class="sheet-bd" onclick="closeSheet('portSheet')"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head"><h3>1-Click Technician Portability</h3><button class="back-btn" style="width:30px;height:30px;font-size:13px;" onclick="closeSheet('portSheet')">✕</button></div>
+          <div class="sheet-body">
+            <p style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:12px;">
+              Leaving Gupta Electronics Workshop? Keep your existing Aadhaar &amp; Face KYC + 4.85★ ratings and switch to an independent Solo Partner account instantly.
+            </p>
+            <label class="lbl">Personal UPI ID (₹1 Penny-Drop)</label>
+            <input type="text" class="field" value="ramesh.tech@okicici">
+            <button class="btn btn-navy" style="margin-top:12px;" onclick="closeSheet('portSheet'); showToast('Switched to Independent Solo Partner account!')">Verify UPI &amp; Switch to Solo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOP Training Sheet -->
+      <div id="sopSheet" class="sheet-layer">
+        <div class="sheet-bd" onclick="closeSheet('sopSheet')"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head"><h3>Partner SOP Guides &amp; Terms</h3><button class="back-btn" style="width:30px;height:30px;font-size:13px;" onclick="closeSheet('sopSheet')">✕</button></div>
+          <div class="sheet-body">
+            <div class="card"><strong>1. Call Before Leaving</strong><p style="font-size:12px; color:var(--muted); margin-top:3px;">Always tap Masked Call before visiting the slot window.</p></div>
+            <div class="card"><strong>2. Anti-Proxy Face Gate</strong><p style="font-size:12px; color:var(--muted); margin-top:3px;">Only the KYC-verified technician may enter customer homes.</p></div>
+            <div class="card soft-teal"><strong>3. OEM Parts &amp; 6M Warranty</strong><p style="font-size:12px; color:#0F766E; margin-top:3px;">Scan sealed barcode + upload old and new part photos before Finish OTP.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl-nav">Home</span></a>
+        <a class="nav-item" href="fleet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="lbl-nav">Fleet</span></a>
+        <a class="nav-item" href="wallet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span class="lbl-nav">Wallet</span></a>
+        <a class="nav-item active" href="profile.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="lbl-nav">Profile</span></a>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+<script>
+  let pHi = false;
+  function toggleLang() {
+    pHi = !pHi;
+    document.getElementById('pLang').textContent = pHi ? '🌐 भाषा: हिंदी (Tap for English)' : '🌐 भाषा / Language: English';
+    showToast(pHi ? 'पार्टनर ऐप भाषा हिंदी चुनी गई' : 'Language set to English');
+  }
+  function openSheet(id) { document.getElementById(id).classList.add('open'); }
+  function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTxt').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevaro Partner — Workshop Fleet &amp; 3-Min SLA</title>
+<link rel="stylesheet" href="vendor-ui.css">
+</head>
+<body>
+  <a class="hub-pill" href="index.html">← Partner Flows</a>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span class="time">09:41</span><div class="notch"></div>
+        <div class="status-icons"><span>5G</span><span>100%</span></div>
+      </div>
+
+      <div id="toast" class="app-toast"><span>✓</span><span id="toastTxt">Assigned</span></div>
+
+      <div class="app-top solid">
+        <a class="back-btn" href="dashboard.html">←</a>
+        <div class="app-top-title">
+          <h1>Gupta Electronics Fleet</h1>
+          <p>Workshop Master Portal • 3 / 6 Staff Used</p>
+        </div>
+        <span class="pill pill-purple">Shop Master</span>
+      </div>
+
+      <div class="scroll pad">
+        <!-- 180s Incoming Workshop Allocation Queue -->
+        <div class="card soft-amber" style="border-width:1.5px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="pill pill-orange">NEW WORKSHOP BOOKING</span>
+            <span id="slaBadge" class="sla-pill">⏱ 02:54 SLA</span>
+          </div>
+          <strong style="font-size:15px;">🌀 Ceiling Fan Motor — Today 2–5 PM</strong>
+          <p style="font-size:12px; color:#78350F; margin-top:3px;">Flat 402, Prateek Fedora • Assign to a KYC-verified staff before 180s ends.</p>
+        </div>
+
+        <div class="row-between" style="margin:6px 2px 10px;">
+          <strong style="font-size:14px; font-weight:800;">Verified Staff Roster (Anti-Proxy Gate)</strong>
+          <button onclick="showToast('Staff onboard invite link sent via SMS!')" class="btn btn-soft btn-sm" style="padding:5px 10px;">+ Add Staff</button>
+        </div>
+
+        <!-- Staff 1: Verified & Free -->
+        <div class="card soft-green">
+          <div class="row-between">
+            <div>
+              <strong style="font-size:14px;">Ramesh Kumar</strong>
+              <p style="font-size:11.5px; color:#15803D; margin-top:2px;">4-Tier KYC Verified ✓ • Free • 1.2 km</p>
+            </div>
+            <button id="assignBtn" class="btn btn-green btn-sm" onclick="assignStaff('Ramesh Kumar')">Assign Slot</button>
+          </div>
+        </div>
+
+        <!-- Staff 2: Verified & Busy -->
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <strong style="font-size:14px;">Suresh Yadav</strong>
+              <p style="font-size:11.5px; color:var(--muted); margin-top:2px;">KYC Verified ✓ • On 2–5 PM RO Visit</p>
+            </div>
+            <span class="pill pill-navy">Busy</span>
+          </div>
+        </div>
+
+        <!-- Staff 3: KYC Pending (BLOCKED!) -->
+        <div class="card soft-red">
+          <div class="row-between">
+            <div style="flex:1;">
+              <strong style="font-size:14px; color:#991B1B;">Aman Verma</strong>
+              <p style="font-size:11.5px; color:#B91C1C; margin-top:2px;">Tier 3 Face Check Pending — Cannot be assigned (Anti-Proxy Gate)</p>
+            </div>
+            <button disabled class="btn btn-outline btn-sm" style="opacity:0.5; cursor:not-allowed;">🔒 Locked</button>
+          </div>
+        </div>
+
+        <!-- Master Shop Cash Liability -->
+        <div class="card soft-blue">
+          <strong style="font-size:13px; color:var(--navy);">Master Workshop Wallet Liability</strong>
+          <p style="font-size:11.5px; color:var(--ink-soft); margin-top:4px; line-height:1.45;">
+            Cash collected by your staff (<b>₹1,840 today</b>) settles against the Shop Master Wallet — zero staff cash confusion.
+          </p>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <a class="nav-item" href="dashboard.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl-nav">Home</span></a>
+        <a class="nav-item active" href="fleet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="lbl-nav">Fleet</span></a>
+        <a class="nav-item" href="wallet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span class="lbl-nav">Wallet</span></a>
+        <a class="nav-item" href="profile.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="lbl-nav">Profile</span></a>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+<script>
+  let sec = 174;
+  const badge = document.getElementById('slaBadge');
+  setInterval(() => {
+    if (sec > 0) {
+      sec--;
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      badge.textContent = `⏱ ${m}:${s} SLA`;
+    }
+  }, 1000);
+
+  function assignStaff(name) {
+    document.getElementById('assignBtn').textContent = 'Assigned ✓';
+    document.getElementById('assignBtn').disabled = true;
+    badge.className = 'pill pill-green';
+    badge.textContent = 'Allocated ✓';
+    showToast(`Slot assigned to ${name}! Customer notified.`);
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTxt').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>

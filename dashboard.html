@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevaro Partner — Duty &amp; Slot Queue</title>
+<link rel="stylesheet" href="vendor-ui.css">
+</head>
+<body>
+  <a class="hub-pill" href="index.html">← Partner Flows</a>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span class="time">09:41</span><div class="notch"></div>
+        <div class="status-icons"><span>5G</span><span>100%</span></div>
+      </div>
+
+      <div id="toast" class="app-toast"><span>✓</span><span id="toastTxt">Updated</span></div>
+
+      <div class="app-top solid">
+        <div style="width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#0D9488,#1E3A8A); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;">RK</div>
+        <div class="app-top-title">
+          <h1>Ramesh Kumar</h1>
+          <p>Gold Partner (85%) • Sector 62, Noida</p>
+        </div>
+        <a href="notifications.html" style="width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:16px;">🔔</a>
+      </div>
+
+      <div class="scroll pad">
+        <!-- Role Mode Preview Switcher -->
+        <div class="mode-tabs">
+          <button id="mSolo" class="mode-tab on" onclick="setMode('solo')">🛵 Solo Tech View</button>
+          <button id="mShop" class="mode-tab" onclick="setMode('shop')">🏪 Workshop Owner View</button>
+        </div>
+
+        <!-- Duty Toggle Banner -->
+        <div id="dutyBanner" class="card dark-navy">
+          <div class="row-between">
+            <div>
+              <span id="dutyPill" class="pill pill-green">DUTY ON • RECEIVING SLOTS</span>
+              <strong style="display:block; font-size:15px; margin-top:6px;">Active Zone: Sector 62 (5 km)</strong>
+              <p style="font-size:11.5px; color:#CBD5E1; margin-top:2px;">Skills: Ceiling Fan, Air Cooler, RO Purifier</p>
+            </div>
+            <button id="dutySw" class="toggle-sw on" onclick="toggleDuty()"></button>
+          </div>
+        </div>
+
+        <!-- Wallet & Cash Limit Card -->
+        <div id="walletCard" class="card soft-teal">
+          <div class="row-between">
+            <div>
+              <span class="lbl" style="color:#0F766E;">Partner Wallet</span>
+              <strong id="wBal" style="font-size:21px; color:#0F172A;">₹1,420</strong>
+              <p id="wSub" style="font-size:11px; color:#0F766E; margin-top:2px;">Above min ₹100 • Instant IMPS ready</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+              <a class="btn btn-teal btn-sm" href="wallet.html">Withdraw →</a>
+              <button onclick="toggleCashWarn()" style="border:none; background:none; color:var(--muted); font-size:10.5px; font-weight:700; cursor:pointer;">Simulate -₹500 Ceiling</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Immobility Notice (Hidden until previewed) -->
+        <div id="shopBanner" class="card soft-purple" style="display:none;">
+          <div class="row-between">
+            <div>
+              <span class="pill pill-purple">GUPTA ELECTRONICS (3 STAFF)</span>
+              <strong style="display:block; font-size:13.5px; color:#581C87; margin-top:4px;">1 New Order Waiting Allocation</strong>
+              <p style="font-size:11.5px; color:#6B21A8;">3-minute SLA timer active on Fleet Radar</p>
+            </div>
+            <a class="btn btn-orange btn-sm" href="fleet.html">Assign →</a>
+          </div>
+        </div>
+
+        <!-- Today's Slot Queue -->
+        <div class="row-between" style="margin:6px 2px 10px;">
+          <strong style="font-size:14.5px; font-weight:800;">Today’s Parcel-Slot Queue</strong>
+          <span class="pill pill-navy">2 Slots Assigned</span>
+        </div>
+
+        <!-- Slot Card 1 -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="pill pill-orange">TODAY 2 PM – 5 PM</span>
+            <strong style="font-size:15px; color:var(--emerald);">Est. ₹135</strong>
+          </div>
+          <strong style="font-size:14.5px; display:block;">🌀 Ceiling Fan — Spinning Slowly</strong>
+          <p style="font-size:12px; color:var(--muted); margin-top:3px;">Flat 402, Prateek Fedora, Sector 62 • 1.2 km</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 12px;">
+            <span class="pill pill-navy">📸 Fault Photo Attached</span>
+            <span class="pill pill-purple">🏢 Society Pass (₹0 Visit)</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openSheet('declineSheet')">Decline</button>
+            <a class="btn btn-navy btn-sm" style="flex:2;" href="job-execution.html">Start / Call Customer →</a>
+          </div>
+        </div>
+
+        <!-- Slot Card 2 -->
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="pill pill-navy">TODAY 5 PM – 8 PM</span>
+            <strong style="font-size:15px; color:var(--emerald);">Est. ₹290</strong>
+          </div>
+          <strong style="font-size:14.5px; display:block;">❄️ Air Cooler — Pump Not Working</strong>
+          <p style="font-size:12px; color:var(--muted); margin-top:3px;">Tower C, Cleo County, Sector 121 • 3.4 km</p>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openSheet('declineSheet')">Decline</button>
+            <button class="btn btn-soft btn-sm" style="flex:2;" onclick="showToast('5–8 PM slot confirmed! Call customer before leaving.')">Accept Slot ✓</button>
+          </div>
+        </div>
+
+        <!-- Performance & Tier Card -->
+        <div class="card soft-blue">
+          <div class="row-between">
+            <strong style="font-size:13.5px; color:var(--navy);">🏆 Gold Tier • 85% Payout</strong>
+            <span style="font-size:12px; font-weight:800; color:var(--orange);">⭐ 4.85</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--ink-soft); margin-top:4px;">Complete <b>6 more 5★ jobs</b> to reach Diamond (90% payout + 0% fee on 5★ jobs).</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Decline Reason Sheet -->
+      <div id="declineSheet" class="sheet-layer">
+        <div class="sheet-bd" onclick="closeSheet('declineSheet')"></div>
+        <div class="sheet-panel">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head"><h3>Select Decline Reason</h3><button class="back-btn" style="width:30px;height:30px;font-size:13px;" onclick="closeSheet('declineSheet')">✕</button></div>
+          <div class="sheet-body" style="display:flex; flex-direction:column; gap:8px;">
+            <p style="font-size:11.5px; color:var(--muted);">Reasons synced from Admin Panel Visual CMS:</p>
+            <button class="btn btn-outline" onclick="declineDone('Spare part unavailable')">Spare part unavailable</button>
+            <button class="btn btn-outline" onclick="declineDone('Stuck on ongoing repair')">Stuck on ongoing repair</button>
+            <button class="btn btn-outline" onclick="declineDone('Bike / vehicle breakdown')">Bike / vehicle breakdown</button>
+            <button class="btn btn-outline" onclick="declineDone('Slot area too far')">Slot area too far</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <a class="nav-item active" href="dashboard.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span class="lbl-nav">Home</span></a>
+        <a class="nav-item" href="fleet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span class="lbl-nav">Fleet</span></a>
+        <a class="nav-item" href="wallet.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span class="lbl-nav">Wallet</span></a>
+        <a class="nav-item" href="profile.html"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span class="lbl-nav">Profile</span></a>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+<script>
+  let dutyOn = true;
+  let cashWarn = false;
+  function setMode(m) {
+    document.getElementById('mSolo').classList.toggle('on', m === 'solo');
+    document.getElementById('mShop').classList.toggle('on', m === 'shop');
+    document.getElementById('shopBanner').style.display = m === 'shop' ? 'block' : 'none';
+  }
+  function toggleDuty() {
+    dutyOn = !dutyOn;
+    document.getElementById('dutySw').classList.toggle('on', dutyOn);
+    const pill = document.getElementById('dutyPill');
+    pill.className = dutyOn ? 'pill pill-green' : 'pill pill-red';
+    pill.textContent = dutyOn ? 'DUTY ON • RECEIVING SLOTS' : 'DUTY OFF • PAUSED';
+    showToast(dutyOn ? 'Duty ON — available for Sector 62 slots' : 'Duty OFF — offline');
+  }
+  function toggleCashWarn() {
+    cashWarn = !cashWarn;
+    const card = document.getElementById('walletCard');
+    card.className = cashWarn ? 'card soft-red' : 'card soft-teal';
+    document.getElementById('wBal').textContent = cashWarn ? '-₹540' : '₹1,420';
+    document.getElementById('wBal').style.color = cashWarn ? '#B91C1C' : '#0F172A';
+    document.getElementById('wSub').textContent = cashWarn ? 'Below -₹500 ceiling! Clear dues to unlock new bookings.' : 'Above min ₹100 • Instant IMPS ready';
+    document.getElementById('wSub').style.color = cashWarn ? '#B91C1C' : '#0F766E';
+  }
+  function openSheet(id) { document.getElementById(id).classList.add('open'); }
+  function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+  function declineDone(reason) {
+    closeSheet('declineSheet');
+    showToast(`Declined ("${reason}") — Slot reassigned cleanly.`);
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastTxt').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
